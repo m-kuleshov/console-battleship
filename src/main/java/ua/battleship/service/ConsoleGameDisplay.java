@@ -37,7 +37,7 @@ public class ConsoleGameDisplay implements GameDisplay {
 
   @Override
   public void showGrids(Grid ownGrid, EnemyGridView enemyGrid) {
-    System.out.println("\n              ВАШЕ ПОЛЕ                         ПОЛЕ СУПЕРНИКА");
+    System.out.println("\n             ВАШЕ ПОЛЕ                             ПОЛЕ СУПЕРНИКА");
     printHeaders();
     for (int row = 0; row < ownGrid.size(); row++) {
       System.out.printf("%2d ", row + 1);
