@@ -146,6 +146,6 @@ class GameControllerTest {
         "Гравець:A1:MISS",
         "Бот:B2:SUNK"
     ), display.results);
-    assertEquals("На жаль, ви програли. Комп'ютер переміг.", display.gameResultMessage);
+    assertEquals("На жаль, Ви програли. Комп'ютер переміг.", display.gameResultMessage);
   }
 }
