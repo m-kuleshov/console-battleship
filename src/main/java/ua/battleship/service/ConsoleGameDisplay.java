@@ -20,7 +20,7 @@ public class ConsoleGameDisplay implements GameDisplay {
   @Override
   public boolean askPlacementMode() {
     while (true) {
-      System.out.println("\\nОберіть розміщення кораблів:");
+      System.out.println("\nОберіть розміщення кораблів:");
       System.out.println("1 - автоматично");
       System.out.println("2 - вручну");
       System.out.print("> ");
@@ -37,7 +37,7 @@ public class ConsoleGameDisplay implements GameDisplay {
 
   @Override
   public void showGrids(Grid ownGrid, EnemyGridView enemyGrid) {
-    System.out.println("\\n              ВАШЕ ПОЛЕ                         ПОЛЕ СУПЕРНИКА");
+    System.out.println("\n              ВАШЕ ПОЛЕ                         ПОЛЕ СУПЕРНИКА");
     printHeaders();
     for (int row = 0; row < ownGrid.size(); row++) {
       System.out.printf("%2d ", row + 1);
@@ -56,7 +56,7 @@ public class ConsoleGameDisplay implements GameDisplay {
       System.out.println();
     }
     System.out.println(
-        "\\nПозначення: S - ваш корабель, X - влучання, o - промах, ~ - невідома клітинка.");
+        "\nПозначення: S - ваш корабель, X - влучання, o - промах, ~ - невідома клітинка.");
   }
 
   private void printHeaders() {
@@ -101,7 +101,7 @@ public class ConsoleGameDisplay implements GameDisplay {
 
   @Override
   public void showGameResult(String message) {
-    System.out.println("\\n==================================");
+    System.out.println("\n==================================");
     System.out.println(message);
     System.out.println("==================================");
   }
