@@ -80,6 +80,26 @@ public class Grid implements EnemyGridView {
     return true;
   }
 
+  private void markSurroundingCellsAsMiss(Ship sunkShip) {
+    for (Coordinate shipCoord : sunkShip.getCoordinates()) {
+      for (int dr = -1; dr <= 1; dr++) {
+        for (int dc = -1; dc <= 1; dc++) {
+          if (dr == 0 && dc == 0) {
+            continue;
+          }
+
+          Coordinate neighbor = new Coordinate(shipCoord.row() + dr, shipCoord.col() + dc);
+          if (isWithinBounds(neighbor)
+              && !sunkShip.occupies(neighbor)
+              && !attackedCoordinates.contains(neighbor)) {
+            attackedCoordinates.add(neighbor);
+            attackResults.put(neighbor, AttackResult.MISS);
+          }
+        }
+      }
+    }
+  }
+
   public AttackResult processAttack(Coordinate coordinate) {
     if (!isWithinBounds(coordinate) || attackedCoordinates.contains(coordinate)) {
       return AttackResult.INVALID;
@@ -90,9 +110,13 @@ public class Grid implements EnemyGridView {
     for (Ship ship : ships) {
       if (ship.occupies(coordinate)) {
         ship.registerHit(coordinate);
-        AttackResult result = ship.isSunk() ? AttackResult.SUNK : AttackResult.HIT;
-        attackResults.put(coordinate, result);
-        return result;
+        if (ship.isSunk()) {
+          markSurroundingCellsAsMiss(ship);
+          attackResults.put(coordinate, AttackResult.SUNK);
+          return AttackResult.SUNK;
+        }
+        attackResults.put(coordinate, AttackResult.HIT);
+        return AttackResult.HIT;
       }
     }
 
