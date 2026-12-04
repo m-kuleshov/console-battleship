@@ -156,6 +156,6 @@ public class Grid implements EnemyGridView {
         return "S";
       }
     }
-    return "~";
+    return "·";
   }
 }

@@ -50,13 +50,13 @@ public class ConsoleGameDisplay implements GameDisplay {
       for (int col = 0; col < enemyGrid.size(); col++) {
         Coordinate coordinate = new Coordinate(row, col);
         AttackResult result = enemyGrid.getAttackResultAt(coordinate);
-        String symbol = result == null ? "~" : (result == AttackResult.MISS ? "o" : "X");
+        String symbol = result == null ? "·" : (result == AttackResult.MISS ? "o" : "X");
         System.out.printf("%2s ", symbol);
       }
       System.out.println();
     }
     System.out.println(
-        "\nПозначення: S - ваш корабель, X - влучання, o - промах, ~ - невідома клітинка.");
+        "\nПозначення: S - ваш корабель, X - влучання, o - промах, · - невідома клітинка.");
   }
 
   private void printHeaders() {
