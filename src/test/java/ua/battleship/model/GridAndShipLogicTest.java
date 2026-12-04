@@ -7,7 +7,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class GridAndShipLogicTest {
 
-  @org.junit.Test
+  @Test
   void shouldValidateShipPlacementRules() {
     Grid grid = new Grid();
     Ship horizontalShip = new Ship(Set.of(
