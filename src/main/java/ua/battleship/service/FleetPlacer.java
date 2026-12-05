@@ -40,12 +40,12 @@ public class FleetPlacer {
 
   public void placeManually(Grid grid, GameDisplay display) {
     display.showMessage(
-        "\\nРозмістіть свій флот. Формат: A1 H (горизонтально) або A1 V (вертикально).");
+        "\nРозмістіть свій флот. Формат: A1 H (горизонтально) або A1 V (вертикально).");
     for (int length : FLEET) {
       while (true) {
         display.showMessage(
             "Корабель довжиною " + length + ". Вкажіть початкову координату та напрямок:");
-        String[] parts = readPlacement(display).split("\\\\s+");
+        String[] parts = readPlacement(display).split("\\s+");
         try {
           Coordinate start = Coordinate.parse(parts[0]);
           String direction = parts[1].toUpperCase();
