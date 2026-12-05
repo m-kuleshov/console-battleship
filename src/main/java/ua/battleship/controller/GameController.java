@@ -29,6 +29,11 @@ public class GameController {
       AttackResult result = opponent.getOwnGrid().processAttack(target);
       display.showAttackResult(current.getName(), target, result);
 
+      if(result == AttackResult.INVALID) {
+        display.showMessage("Неправильний хід. Спробуйте ще раз.");
+        continue;
+      }
+
       if (opponent.getOwnGrid().allShipsSunk()) {
         display.showGrids(human.getOwnGrid(), bot.getOwnGrid());
         display.showGameResult(current == human
