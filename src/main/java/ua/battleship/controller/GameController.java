@@ -1,29 +1,30 @@
 package ua.battleship.controller;
 
 import ua.battleship.interfaces.GameDisplay;
+import ua.battleship.interfaces.GameInitializer;
 import ua.battleship.interfaces.Player;
 import ua.battleship.model.AttackResult;
 import ua.battleship.model.Coordinate;
+import ua.battleship.model.GameSession;
 
 public class GameController {
 
-  private final Player human;
-  private final Player bot;
+  private final GameInitializer initializeGame;
   private final GameDisplay display;
 
-  public GameController(Player human, Player bot, GameDisplay display) {
-    this.human = human;
-    this.bot = bot;
+  public GameController(GameInitializer initializeGame, GameDisplay display) {
+    this.initializeGame = initializeGame;
     this.display = display;
   }
 
   public void startGame() {
-    Player current = human;
-    Player opponent = bot;
+    GameSession gameSession = initializeGame.initializeGame();
+    Player current = gameSession.human();
+    Player opponent = gameSession.bot();
 
     while (true) {
       // Поля завжди показуються з перспективи людини.
-      display.showGrids(human.getOwnGrid(), bot.getOwnGrid());
+      display.showGrids(gameSession.human().getOwnGrid(), gameSession.bot().getOwnGrid());
 
       Coordinate target = current.chooseTarget(opponent.getOwnGrid());
       AttackResult result = opponent.getOwnGrid().processAttack(target);
@@ -35,8 +36,8 @@ public class GameController {
       }
 
       if (opponent.getOwnGrid().allShipsSunk()) {
-        display.showGrids(human.getOwnGrid(), bot.getOwnGrid());
-        display.showGameResult(current == human
+        display.showGrids(gameSession.human().getOwnGrid(), gameSession.bot().getOwnGrid());
+        display.showGameResult(current == gameSession.human()
             ? "Вітаємо! Ви перемогли!"
             : "На жаль, Ви програли. Комп'ютер переміг.");
         return;
