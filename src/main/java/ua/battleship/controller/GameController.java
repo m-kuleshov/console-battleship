@@ -29,7 +29,7 @@ public class GameController {
       AttackResult result = opponent.getOwnGrid().processAttack(target);
       display.showAttackResult(current.getName(), target, result);
 
-      if(result == AttackResult.INVALID) {
+      if (result == AttackResult.INVALID) {
         display.showMessage("Неправильний хід. Спробуйте ще раз.");
         continue;
       }
